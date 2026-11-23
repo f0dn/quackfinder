@@ -1,6 +1,7 @@
 import requests
 import osmnx as ox
-from pyhigh import get_elevation
+import getMultipleElevations as me
+import getPoints as po
 
 
 def get_elevation(lat, lon, dataset="ned10m"):
@@ -34,5 +35,6 @@ print(edges[["name", "highway", "length", "geometry"]].head())
 
 
 print(specific_street[["name", "geometry"]])
-print(get_elevation(lat, lon))
+print(me.get_single_elevation(lat, lon))
+print(po.get_points_within_distance(lat, lon, 200))
 fig, ax = ox.plot_graph_route(G, route=[u,v])
