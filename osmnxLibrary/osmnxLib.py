@@ -37,4 +37,8 @@ print(edges[["name", "highway", "length", "geometry"]].head())
 print(specific_street[["name", "geometry"]])
 print(me.get_single_elevation(lat, lon))
 print(po.get_points_within_distance(lat, lon, 200))
+print(me.get_elevations_batch(po.get_points_within_distance(lat, lon, 200)))
+original, destination = po.get_points_within_distance(lat, lon, 200)[:2]
+street_length = po.get_length_of_street(original[0], original[1], destination[0], destination[1], 200)
+print("Street Length: ", street_length)
 fig, ax = ox.plot_graph_route(G, route=[u,v])

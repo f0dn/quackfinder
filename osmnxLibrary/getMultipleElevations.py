@@ -14,7 +14,7 @@ def get_elevations_batch(coordinates, dataset="ned10m"):
     elevations = []
 
     for i in range(0, len(coordinates), 100):
-        chunk = coords[i : i + 100]
+        chunk = coordinates[i : i + 100]
         locations_str = "|".join(f"{lat},{lon}" for lat, lon in chunk)
 
         response = requests.get(url, params={"locations": locations_str})

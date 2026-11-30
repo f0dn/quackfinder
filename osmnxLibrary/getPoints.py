@@ -8,7 +8,7 @@ def get_points_within_distance(lat, lon, dist):
     return node_points
 
 def get_lat_and_lon(street_name):
-    lat, lon = ox.geocde(street_name)
+    lat, lon = ox.geocode(street_name)
     print(f"Latitude: {lat}, Longtitude: {lon}")
     return lat, lon
 
