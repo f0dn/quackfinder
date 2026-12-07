@@ -35,27 +35,49 @@ def iterative_step(G):
     for neighbor in G.neighbors(current_node):
         if not node_data[neighbor]["visited"]:
             # print(f"NBR: {neighbor}")
-            # print("---")
             new_cumulative_sum = node_data[current_node]["node_weight"] + G.get_edge_data(current_node, neighbor)["edge_weight"]
             if (new_cumulative_sum) <= node_data[neighbor]["node_weight"]:
                 node_data[neighbor]["node_weight"] = new_cumulative_sum
+                # print(f"idk: {current_node}")
+                node_data[neighbor]["prev_node"] = current_node
     node_data[current_node]["visited"] = True
+
+    # print(f"{node}, {node_data}")
+    # print("---")
 
 def dijkstra(G, starting_node, ending_node):
     G.nodes[starting_node]["node_weight"] = 0
-    for (node,node_data) in G.nodes(data=True):
-        node_data["visited"] = False
+
+    node_data = G.nodes(data=True)
+
+    for node in G.nodes():
+        node_data[node]["visited"] = False
         if node != starting_node:
-            node_data["node_weight"] = INFTY
-        # print(f"{node}, {node_data}")
+            node_data[node]["node_weight"] = INFTY
 
     number_of_visited_nodes = 0
     while number_of_visited_nodes != len(G.nodes): 
         iterative_step(G)
         number_of_visited_nodes += 1
 
+    heap = []
+    heapq.heapify(heap)
+    heapq.heappush(heap, (0, starting_node))
+    # while heap.
+    # print(heap)
+
+    final_path_reversed = [ending_node]
+    position = ending_node
+    while position != starting_node:
+        # print(f"{position}")
+        final_path_reversed.append(node_data[position]["prev_node"])
+        position = node_data[position]["prev_node"]
+    print(f"The final path is: {final_path_reversed[::-1]}")
+
     return G.nodes[ending_node]["node_weight"]
 
+#################################
+#################################
 #################################
 
 def closest_neighbor(G, starting_node):
