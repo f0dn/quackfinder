@@ -1,4 +1,5 @@
 import time
+
 import requests
 
 
@@ -8,6 +9,7 @@ def get_single_elevation(lat, lon, dataset="ned10m"):
     response = requests.get(url, params=params)
     data = response.json()
     return data["results"][0]["elevation"]
+
 
 def get_elevations_batch(coordinates, dataset="ned10m"):
     url = f"https://api.opentopodata.org/v1/{dataset}"

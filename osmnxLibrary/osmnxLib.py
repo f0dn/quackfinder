@@ -1,7 +1,7 @@
-import requests
-import osmnx as ox
 import getMultipleElevations as me
 import getPoints as po
+import osmnx as ox
+import requests
 
 
 def get_elevation(lat, lon, dataset="ned10m"):
@@ -39,6 +39,8 @@ print(me.get_single_elevation(lat, lon))
 print(po.get_points_within_distance(lat, lon, 200))
 print(me.get_elevations_batch(po.get_points_within_distance(lat, lon, 200)))
 original, destination = po.get_points_within_distance(lat, lon, 200)[:2]
-street_length = po.get_length_of_street(original[0], original[1], destination[0], destination[1], 200)
+street_length = po.get_length_of_street(
+    original[0], original[1], destination[0], destination[1], 200
+)
 print("Street Length: ", street_length)
-fig, ax = ox.plot_graph_route(G, route=[u,v])
+fig, ax = ox.plot_graph_route(G, route=[u, v])
