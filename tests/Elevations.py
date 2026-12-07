@@ -4,6 +4,8 @@ import requests
 
 
 class Elevations:
+    def __init__(self):
+        self.elevations = []
     @staticmethod
     def get_single_elevation(lat, lon, dataset="ned10m"):
         url = f"https://api.opentopodata.org/v1/{dataset}"
@@ -31,9 +33,6 @@ class Elevations:
                 time.sleep(1.1)
 
         return elevations
-
-    def initialize_list(self):
-        self.elevations = []
 
     def add_elevation(self, elevation):
         self.elevations.append(elevation)

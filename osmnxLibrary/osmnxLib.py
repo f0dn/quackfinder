@@ -35,7 +35,7 @@ print(edges[["name", "highway", "length", "geometry"]].head())
 
 
 print(specific_street[["name", "geometry"]])
-print(me.get_single_elevation(lat, lon))
+print("Single Elevation Is", me.get_single_elevation(lat, lon))
 print(po.get_points_within_distance(lat, lon, 200))
 print(me.get_elevations_batch(po.get_points_within_distance(lat, lon, 200)))
 original, destination = po.get_points_within_distance(lat, lon, 200)[:2]
