@@ -1,10 +1,10 @@
 import time
+
 import requests
 
+
 class Elevations:
-
     @staticmethod
-
     def get_single_elevation(lat, lon, dataset="ned10m"):
         url = f"https://api.opentopodata.org/v1/{dataset}"
         params = {"locations": f"{lat},{lon}"}
@@ -13,7 +13,6 @@ class Elevations:
         return data["results"][0]["elevation"]
 
     @staticmethod
-
     def get_elevations_batch(coordinates, dataset="ned10m"):
         url = f"https://api.opentopodata.org/v1/{dataset}"
         elevations = []
