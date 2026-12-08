@@ -1,13 +1,16 @@
 from flask import *
+
 from quackfinder.map_functions import *
+
 
 def test_distras(coords: list[list[float]]):
     start = coords[0]
     destination = coords[1]
 
     middle = [start[0], destination[1]]
+    middle2 = [destination[0], start[1]]
 
-    return [start, middle, destination]
+    return [start, middle, middle2, destination]
 
 
 def main():

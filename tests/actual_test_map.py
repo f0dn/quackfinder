@@ -1,9 +1,10 @@
-import folium
-from map_functions import *
 import http.server
 import socketserver
-import webbrowser
 import threading
+import webbrowser
+
+from map_functions import *
+
 
 def main():
     coordinates = [ #random points at SBU

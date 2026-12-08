@@ -1,4 +1,4 @@
-// JavaScript for the QuackFinder map. Flask serves this file at /static/JS_functions.js,
+// JavaScript for the QuackFinder map. Flask serves this file at /static/main.js,
 // and ClickReporter (in map_functions.py) adds it to the map page.
 //
 // Lets the user pick a start and end point by clicking the map.
@@ -32,7 +32,7 @@ function setupClickReporter(map, points, url, route, routeUrl) {
         url: url,
         routeUrl: routeUrl,
         markers: [],
-        line: makeLine(map),
+        //line: makeLine(map),
         route: makeRoute(map, route),
     };
 
@@ -40,7 +40,7 @@ function setupClickReporter(map, points, url, route, routeUrl) {
     for (const point of points) {
         addMarker(state, point);
     }
-    updateLine(state);
+    //updateLine(state);
 
     // run handleClick every time the map is clicked
     map.on("click", function (e) {
@@ -60,7 +60,7 @@ function handleClick(state, e) {
         state.markers[1].setLatLng(point);
     }
 
-    updateLine(state);
+    //updateLine(state);
     // tell Flask about the click (handled by add_point in flask_test.py),
     // then get the new route once Flask has saved the point
     sendPoint(state.url, "POST", point).then(function () {
@@ -79,7 +79,7 @@ function addMarker(state, latlng) {
 
     // runs over and over while the marker is being dragged, so the line follows it
     marker.on("drag", function () {
-        updateLine(state);
+        //updateLine(state);
     });
 
     // runs when the user lets go of the marker after dragging it
@@ -95,7 +95,7 @@ function addMarker(state, latlng) {
 }
 
 
-// Creates the start-to-end line. It starts empty, so nothing shows until there are 2 markers.
+ //Creates the start-to-end line. It starts empty, so nothing shows until there are 2 markers.
 function makeLine(map) {
     return L.polyline([], {color: "#E4572E", weight: 4, dashArray: "8 8"}).addTo(map);
 }
@@ -106,7 +106,7 @@ function updateLine(state) {
     const positions = state.markers.map(function (marker) {
         return marker.getLatLng();
     });
-    state.line.setLatLngs(positions);
+    //state.line.setLatLngs(positions);
 }
 
 

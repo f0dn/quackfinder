@@ -1,7 +1,11 @@
+from typing import ClassVar
+
 import folium
 from branca.element import MacroElement
 from folium.elements import JSCSSMixin
 from jinja2 import Template
+
+
 #All these functions are based on folium; all of them create/interact a static html map
 def create_map(lat: float, long: float , zoom: int): #Uses OpenStreetMap
     m = folium.Map(
@@ -57,10 +61,11 @@ class ClickReporter(JSCSSMixin, MacroElement):
     ##This keeps the first click, and the last click, so we have a starting/ending point;
     ##Doesn't keep any of the clicks in the middle
 
-    ##The actual JavaScript is in static/JS_functions.js (setupClickReporter).
-    ##default_js makes folium add <script src="/static/JS_functions.js"> to the page,
+    ##The actual JavaScript is in static/main.js (setupClickReporter).
+    ##default_js makes folium add <script src="/static/main.js"> to the page,
     ##and the template below just calls that function with our data.
-    default_js = [("JS_functions", "/static/JS_functions.js")]
+    ##ClassVar tells ruff (RUF012) this list belongs to the class, which is how folium uses it.
+    default_js: ClassVar[list[tuple[str, str]]] = [("main", "/static/main.js")]
 
     ##route is the path to draw when the page loads (from Python);
     ##after that, the JavaScript asks route_url for a new route whenever a point changes.
