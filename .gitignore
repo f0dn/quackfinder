@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# macOS Finder files
+.DS_Store
+
+# Maps saved by save_map() at the repo root (templates/ isn't affected)
+/*.html
